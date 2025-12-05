@@ -1,0 +1,406 @@
+<main>
+  <header class="header-head">
+    <div class="head-left">
+      <div class="logo">
+        <img src="assets/images/lnu-logo.jpg" alt="Landing Logo" />
+      </div>
+      <div class="school">
+        <h3 class="school-name">Leyte Normal University</h3>
+        <h1 class="school-portal">Clearance Portal</h1>
+      </div>
+    </div>
+
+    <div class="head-right">
+      <div class="navigation">
+        <div class="icons" id="profile-icon" (click)="toggleProfileMenu($event)">
+          <mat-icon>person</mat-icon>
+          <div class="profile-modal" *ngIf="showProfileMenu">
+            <div class="profile-container">
+              <div class="profile-head">
+                <h4 class="profile-head-title">Admin Profile</h4>
+              </div>
+              <div class="account-information">
+                <h5 class="account-information-title">Account Information</h5>
+                <div class="all-user-infromation">
+                  <div class="user-information">
+                    <div class="user-infomation-box">
+                      <span class="name">Name: </span>
+                      <p>Lyka Galanza</p>
+                    </div>
+                    <div class="user-infomation-box">
+                      <span class="id_number">ID Number:</span>
+                      <p>2302656</p>
+                    </div>
+                    <div class="user-infomation-box">
+                      <span class="account_type">Account Type: </span>
+                      <p>LNU Admin</p>
+                    </div>
+                    <div class="user-infomation-box">
+                      <span class="program">Program: </span>
+                      <p>N/A</p>
+                    </div>
+                    <div class="user-infomation-box">
+                      <span class="year_level">Year Level: </span>
+                      <p>3rd</p>
+                    </div>
+                  </div>
+                  <div class="user-organizations">
+                    <h5 class="user-organization-title">Organizations</h5>
+                    <div class="user-organization-box">
+                      <span class="academic_org">Academic: </span>
+                      <p>DIGITS</p>
+                    </div>
+                    <div class="user-organization-box">
+                      <span class="non_academic">Non-Academic: </span>
+                      <p>LNU Himamat</p>
+                    </div>
+                    
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-content">
+    <div class="widgets">
+      <div class="widget-box">
+        <div class="widgets-title">
+          <h6>Total Students</h6>
+        </div>
+        <div class="widget-data">
+          <p>650</p>
+        </div>
+      </div>
+      <div class="widget-box">
+        <div class="widgets-title">
+          <h6>Total Organizations</h6>
+        </div>
+        <div class="widget-data">
+          <p>15</p>
+        </div>
+      </div>
+      <div class="widget-box">
+        <div class="widgets-title">
+          <h6>Pendig Clearances</h6>
+        </div>
+        <div class="widget-data">
+          <p>100</p>
+        </div>
+      </div>
+      <div class="widget-box">
+        <div class="widgets-title">
+          <h6>Completed Clearance</h6>
+        </div>
+        <div class="widget-data">
+          <p>550</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Student Account Modal -->
+    <div id="createStudentModal" class="create-account-modal" (click)="closeStudent()" *ngIf="showStudentModal">
+      <div class="create-modal-content" (click)="$event.stopPropagation()">
+        <div class="create-modal-header">
+          <h2>Create Student Account</h2>
+          <span class="close" (click)="closeStudent()">&times;</span>
+        </div>
+
+        <div class="create-modal-body">
+          <form>
+            <div class="create-fullname">
+              <div class="form-group">
+                <label for="LastName">Last Name</label>
+                <input type="text" id="LastName" name="LastName" placeholder="Enter Last Name" required ngModel>
+              </div>
+
+              <div class="form-group">
+                <label for="FirstName">First Name</label>
+                <input type="text" id="FirstName" name="FirstName" placeholder="Enter First Name" required ngModel>
+              </div>
+
+              <div class="form-group">
+                <label for="MiddleName">Middle Name</label>
+                <input type="text" id="MiddleName" name="MiddleName" placeholder="Enter Middle Name" required ngModel>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="schoolId">School ID</label>
+              <input type="text" id="schoolId" name="schoolId" placeholder="Enter School ID" required ngModel>
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" placeholder="Enter Password" required ngModel>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required ngModel>
+            </div>
+
+            <div class="modal-footer">
+              <button type="submit" class="btn-submit">Create Account</button>
+              <button type="button" class="btn-cancel" (click)="closeStudent()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="createOrganizationtModal" class="create-account-modal" (click)="closeOrganization()" *ngIf="showOrganizationModal">
+      <div class="create-modal-content" (click)="$event.stopPropagation()">
+        <div class="create-modal-header">
+          <h2>Create Student Account</h2>
+          <span class="close" (click)="closeOrganization()">&times;</span>
+        </div>
+
+        <div class="create-modal-body">
+          <form>
+            <div class="create-fullname">
+              <div class="form-group">
+                <label for="LastName">Last Name</label>
+                <input type="text" id="LastName" name="LastName" placeholder="Enter Last Name" required ngModel>
+              </div>
+
+              <div class="form-group">
+                <label for="FirstName">First Name</label>
+                <input type="text" id="FirstName" name="FirstName" placeholder="Enter First Name" required ngModel>
+              </div>
+
+              <div class="form-group">
+                <label for="MiddleName">Middle Name</label>
+                <input type="text" id="MiddleName" name="MiddleName" placeholder="Enter Middle Name" required ngModel>
+              </div>
+            </div>
+
+            <div class="create-identification">
+              <div class="form-group">
+                <label for="schoolId">School ID</label>
+                <input type="text" name="schoolId" placeholder="Enter School ID" required ngModel>
+              </div>
+
+              <div class="form-group">
+                <label for="userType">User Type</label>
+                <select id="userType" name="userType" required ngModel>
+                  <option value="" disabled selected>Select User Type</option>
+                  <option class="selectusertype" value="lnu_admin">LNU ADMIN</option>
+                  <option class="selectusertype" value="student_org">STUDENT ORGANIZATION</option>
+                  <option class="selectusertype" value="school_org">SCHOOL ORGANIZATION</option>
+                  <option class="selectusertype" value="lnu_employee">LNU EMPLOYEE</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="create-password">
+              <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" name="password" placeholder="Enter Password" required ngModel>
+              </div>
+
+              <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" name="confirmPassword" placeholder="Confirm Password" required ngModel>
+              </div>
+            </div>
+
+            <div class="modal-footer">
+              <button type="submit" class="btn-submit">Create Account</button>
+              <button type="button" class="btn-cancel" (click)="closeOrganization()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="accounts_overview">
+      <div class="accounts-overview-side">
+        <div class="accounts-overwiew-title">
+          <h3>Accounts Overview </h3>
+        </div>
+        <div class="add-users" (click)="toggleDropdown($event)" #dropdownButton>
+          <mat-icon class="mat-add active">note_add</mat-icon>
+        </div>
+
+        <div class="over-dropdown" *ngIf="overIsOpen" #dropdownMenu>
+          <div class="over-drop-choice">
+            <div class="over-drop-choice-title">
+              <p>User Type</p>
+            </div>
+            <div class="over-drop-choice-data">
+              <button>Create Student Account</button>
+              <button>Create Organization Account</button>
+            </div>
+          </div>
+          <div class="over-drop-choice">
+            <div class="over-drop-choice-title"></div>
+              <p>Program</p>
+            </div>
+            <div class="over-drop-choice-data">
+              <button>Create Student Account</button>
+              <button>Create Organization Account</button>
+            </div>
+          <div class="over-drop-choice">  
+            <div class="over-drop-choice-title">
+              <p>Year</p>
+            </div>
+            <div class="over-drop-choice-data">
+              <button>Create Student Account</button>
+              <button>Create Organization Account</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Create Student Dropdown -->
+        <div class="add-dropdown" *ngIf="isOpen" #dropdownMenu>
+          <button (click)="openStudent()">Create Student Account</button>
+          <button (click)="openOrganization()">Create Organization Account</button>
+        </div>
+
+      </div>
+      <div class="accounts-overview-infos">
+        <table class="accounts-table">
+          <thead>
+            <tr>
+              <th class="col-name">NAME</th>
+              <th class="col-role">USER TYPE 
+                <mat-icon class="dropdown" (click)="toggleOverDropdown($event)">arrow_drop_down</mat-icon>
+              </th>
+              <th class="col-program">PROGRAM</th>
+              <th class="col-year">YEAR LEVEL</th>
+              <th class="col-status">STATUS</th>
+              <th class="col-action">ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Vherrianne Jhon Dometita</td>
+              <td>Student</td>
+              <td>BSIT</td>
+              <td>3rd</td>
+              <td class="status active">Active</td>
+              <td >
+                <div class="action">
+                  <button class="action-btn edit">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button class="action-btn delete">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>Vherrianne Jhon Dometita</td>
+              <td>Student</td>
+              <td>BSIT</td>
+              <td>3rd</td>
+              <td class="status active">Active</td>
+              <td class="actions">
+                <button class="action-btn edit">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button class="action-btn delete">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>Vherrianne Jhon Dometita</td>
+              <td>Student</td>
+              <td>BSIT</td>
+              <td>3rd</td>
+              <td class="status active">Active</td>
+              <td class="actions">
+                <button class="action-btn edit">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button class="action-btn delete">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="clearace-status-tracking">
+      <div class="clearance-status-title">
+        <h3>Clearance Status Tracking </h3>
+        <mat-icon class="dropdown">arrow_drop_down</mat-icon>
+      </div>
+      <div class="clearace-status-info">
+        <table class="accounts-table">
+          <thead>
+            <tr>
+              <th class="col-names">NAME</th>
+              <th class="col-programs">PROGRAM</th>
+              <th class="col-year">YEAR LEVEL</th>
+              <th class="col-orgs">ORG</th>
+              <th class="col-statuss">STATUS</th>
+              <th class="col-details">DETAILS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Vherrianne Jhon Dometita</td>
+              <td>BSIT</td>
+              <td>3rd</td>
+              
+              <td>DIGITS</td>
+              <td class="status actives"><p>Pending</p></td>
+              <td >
+                <div class="action">
+                  <button class="action-btn edit">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button class="action-btn delete">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>Vherrianne Jhon Dometita</td>
+              <td>BSIT</td>
+              <td>3rd</td>
+              <td>DIGITS</td>
+              <td class="status actives"><p>Pending</p></td>
+              <td class="actions">
+                <button class="action-btn edit">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button class="action-btn delete">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>Vherrianne Jhon Dometita</td>
+              <td>BSIT</td>
+              <td>3rd</td>
+              <td>DIGITS</td>
+              <td class="status actives"><p>Pending</p></td>
+              <td class="actions">
+                <button class="action-btn edit">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button class="action-btn delete">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>

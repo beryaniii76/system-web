@@ -1,0 +1,129 @@
+
+.content-head {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.content-head .profile-widgets,
+.content-head .status {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #cac9c9;
+  padding: 20px;
+  border-radius: 10px;
+  width: 450px;
+  height: 150px;
+  
+}
+
+.profile-widgets {
+  gap: 20px;
+}
+
+.profile-name {
+  display: flex;
+  flex-direction: row;
+  width: 370px;
+  margin-left: 30px;
+  text-align: center;
+  gap: 5px;
+  margin: -10px 0 0 0;
+  padding: 20px;
+  border-bottom: 1px solid black;
+}
+
+.profile-name p {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #2a3351;
+}
+
+
+.profile-name .full-name {
+  color: #1e40af !important;
+}
+
+.student-information {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  width: 370px;
+  gap: 50px;
+}
+
+.info-separator {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.info-title {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+}
+
+.title-info {
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0;
+}
+
+.info-title p:last-child {
+  font-size: 14px;
+  margin: 0;
+}
+
+
+.content-head .status {
+  font-weight: 600;
+  font-size: 20px;
+}
+
+.content-head .status .stat-title {
+  align-self: flex-start;
+}
+
+.content-head .status .stat-title .status-summary {
+  margin: 0;
+}
+
+.content-head .status .all-status {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.all-status-inputs {
+  text-align: center;
+  width: 120px;
+  padding: 10px;
+  margin-top: 15px;
+}
+
+.main-content {
+  display: flex;
+  width: 100%;
+  height: 300px;
+  background-color: #cac9c9;
+  border-radius: 10px;
+  margin-top: 40px;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-8px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+html, body { height: 100%; }
+body { 
+  margin: 0;
+  font-family: "Inter", sans-serif;
+}
+
+

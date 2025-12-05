@@ -1,0 +1,211 @@
+.header-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 100px;
+  background-color: #2f1ba2;
+}
+
+.head-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo img {
+  width: 80px;
+  height: auto;
+  border-radius: 50px;
+}
+
+.school-name {
+  margin: 0;
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #ffffff;
+  font-family: 'Times New Roman', Times, serif !important;
+  font-weight: normal;
+}
+
+.school-portal {
+  margin: 0;
+  font-size: 30px;
+  color: #ffffff;
+}
+
+.head-right .navigations ul {
+  display: flex;
+  flex-direction: row;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 10px; 
+  align-items: flex-end; 
+}
+
+.head-right .navigations li a.nav-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 20px;
+  margin-left: 50px;
+}
+
+.head-right .navigations li a.nav-link:hover {
+  color: #007bff;
+}
+
+.navigation {
+  display: flex;
+  justify-content: flex-end;   /* moves icons to the right */
+  align-items: center;
+  padding: 5px 5px;
+  margin-right: -50px;
+  gap: 20px;  /* spacing between icons */
+}
+
+.icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  position: relative;
+}
+
+.icons mat-icon {
+  font-size: 28px;
+  color: #ffffff;
+  transition: 0.2s ease;
+}
+
+.icons:nth-child(2) mat-icon{
+  display: flex;
+  font-size: 50px;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50px;
+  background-color: #ffffff;
+  color: #dedcdc;
+
+}
+
+.icons:nth-child(2):hover mat-icon{
+  transform: scale(1.1);
+  color: #dedcdc;
+}
+
+
+/* Hover effect */
+.icons:hover mat-icon {
+  color: #e6c200;    /* Material blue */
+  transform: scale(1.2);
+}
+
+.profile-modal {
+  position: absolute;
+  top: 60px;       
+  right: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  min-width: 250px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 10;
+}
+
+/* Outer card */
+.profile-container {
+  padding: 0;
+  margin: 0;
+  animation: fadeIn 0.2s ease-in-out;
+  overflow: hidden;
+  font-family: "Inter", sans-serif;
+}
+
+/* Header */
+.profile-head {
+  padding: 0px;
+  margin: 0 0 0 0;
+}
+
+
+.profile-head-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 15px 0%;
+  padding: 0;
+}
+
+/* Account Info */
+.account-information {
+  padding: 0;
+  margin: 0;
+}
+
+.account-information-title,
+.user-organization-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  margin: 0;
+  padding: 0;
+  text-indent: 10px;
+}
+
+/* User information layout */
+.all-user-infromation {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-indent: 10px;
+}
+
+.user-infomation-box,
+.user-organization-box{
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #ececec;
+}
+
+.user-infomation-box span {
+  font-weight: 600;
+  color: #444;
+}
+
+.user-infomation-box p {
+  margin: 0;
+  color: #222;
+}
+
+.user-organizations {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e5e5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+
+
+.user-organization-box span {
+  font-weight: 600;
+  color: #444;
+}
+
+.user-organization-box p {
+  margin: 0;
+  color: #222;
+  font-weight: 400;
+}
+
+.user-content {
+  display: flex;
+  flex-direction: column;
+  padding: 50px 150px;
+}

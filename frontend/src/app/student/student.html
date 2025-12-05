@@ -1,0 +1,123 @@
+<main>
+  <header class="header-head">
+    <div class="head-left">
+      <div class="logo">
+        <img src="assets/images/lnu-logo.jpg" alt="Landing Logo" />
+      </div>
+      <div class="school">
+        <h3 class="school-name">Leyte Normal University</h3>
+        <h1 class="school-portal">Clearance Portal</h1>
+      </div>
+    </div>
+
+    <div class="head-right">
+      <div class="navigation">
+        <div class="icons">
+          <mat-icon>notifications_none</mat-icon>
+        </div>
+        <div class="icons" (click)="toggleProfileMenu()">
+          <mat-icon>person</mat-icon>
+          <div class="profile-modal" *ngIf="showProfileMenu">
+            <div class="profile-container">
+              <div class="profile-head">
+                <h4 class="profile-head-title">User Profile</h4>
+              </div>
+              <div class="account-information">
+                <h5 class="account-information-title">Account Information</h5>
+                <div class="all-user-infromation">
+                  <div class="user-information">
+                    <div class="user-infomation-box">
+                      <span class="name">Name: </span>
+                      <p>Lyka Galanza</p>
+                    </div>
+                    <div class="user-infomation-box">
+                      <span class="id_number">ID Number:</span>
+                      <p>2302656</p>
+                    </div>
+                    <div class="user-infomation-box">
+                      <span class="program">Program: </span>
+                      <p>BSIT</p>
+                    </div>
+                    <div class="user-infomation-box">
+                      <span class="year_level">Year Level: </span>
+                      <p>3rd</p>
+                    </div>
+                  </div>
+                  <div class="user-organizations">
+                    <h5 class="user-organization-title">Organizations</h5>
+                    <div class="user-organization-box">
+                      <span class="academic_org">Academic: </span>
+                      <p>DIGITS</p>
+                    </div>
+                    <div class="user-organization-box">
+                      <span class="non_academic">Non-Academic: </span>
+                      <p>LNU Himamat</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+  <div class="user-content">
+    <div class="content-head">
+      <div class="profile-widgets">
+        <div class="profile-name">
+          <p class="greet">Hello,</p>
+          <p class="full-name"> Lyka J. Galanza!</p>
+        </div>
+        <div class="student-information">
+          <div class="info-separator">
+            <div class="info-input">
+              <div class="info-title">
+                <p class="title-info">Student No: </p>
+                <p>2301656</p>
+              </div>
+            </div>
+            <div class="info-input">
+              <div class="info-title">
+                <p class="title-info">Program: </p>
+                <p>BSIT</p>
+              </div>
+            </div>
+            
+          </div>
+          <div class="info-separator">
+            <div class="info-input">
+              <div class="info-title">
+                <p class="title-info">Year & Section: </p>
+                <p>3rd - AI33</p>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+      <div class="status">
+        <div class="stat-title">
+          <p class="status-summary">Status Summary</p>
+        </div>
+        <div class="all-status">
+          <div class="all-status-inputs">
+            <div class="all-status-inputs-title">Offices</div>
+            <p>5</p>
+          </div>
+          <div class="all-status-inputs">
+            <div class="all-status-inputs-title">Pending</div>
+            <p>1</p>
+          </div>
+          <div class="all-status-inputs">
+            <div class="all-status-inputs-title">Defficient</div>
+            <p>2</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="main-content">
+    </div>
+  </div>
+</main>

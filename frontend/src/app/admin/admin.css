@@ -1,0 +1,449 @@
+.admin-content {
+  display: flex;
+  flex-direction: column;
+  padding: 50px 150px;
+  gap: 35px;
+}
+
+.widgets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 50px;
+  margin-top: 0;
+}
+
+.widget-box {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  justify-content: center;
+  background: #d9d9d9;
+  padding: 10px;
+  border-radius: 15px;
+  height: 100px;
+  gap: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+}
+
+.widget-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+.widgets-title h6 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #555;
+}
+
+.widget-data p {
+  margin: 5px 0 0 0;
+  font-size: 28px;
+  font-weight: bold;
+  color: #111;
+}
+
+.accounts-overview-side {
+  position: relative;
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  width: 100%;
+  gap: 20px;
+}
+
+
+.accounts-overwiew-title,
+.clearance-status-title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 18px;
+  margin: 0 0 10px 0;
+}
+
+.accounts-overwiew-title h3,
+.clearance-status-title h3 {
+  margin: 0;
+  text-indent: 20px;
+}
+
+.over-dropdown {
+  position: absolute;
+  top: 10px;
+  left: 250px;
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  width: 210px;
+  padding: 8px 0;
+  z-index: 30;
+}
+
+.add-users,
+.over-toggle {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+
+.mat-add {
+  font-size: 28px;
+  margin-right: 20px;
+  color: #1e40af;
+  cursor: pointer;
+  transition: transform 0.15s ease, color 0.2s;
+}
+
+.mat-add:hover {
+  color: #3b61d1;
+  transform: scale(1.2);
+}
+
+.add-dropdown {
+  position: absolute;
+  top: 35px;
+  right: 20px;
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  width: 210px;
+  padding: 8px 0;
+  z-index: 30;
+}
+
+.add-dropdown button,
+.over-dropdown button {
+  width: 100%;
+  background: transparent;
+  border: none;
+  text-align: left;
+  padding: 10px 15px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.add-dropdown button:hover,
+.over-dropdown button:hover {
+  background: #f3f4f6;
+}
+
+/* Modal overlay */
+.create-account-modal {
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5); /* dark semi-transparent overlay */
+  backdrop-filter: blur(2px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Modal content box */
+.create-modal-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 10px;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  animation: slideDown 0.3s ease-out;
+}
+
+/* Modal header */
+.create-modal-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 10px;
+}
+
+.create-modal-header h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #1e40af;
+  font-weight: 600;
+}
+
+.create-modal-header .close {
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.create-modal-header .close:hover {
+  color: #f44336;
+}
+
+/* Modal body */
+.create-modal-body {
+  margin-top: 15px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 2px;
+  font-weight: 500;
+  color: #333;
+}
+
+.form-group input,
+.form-group select {
+  width: 90%;
+  padding: 5px 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #1e40af;
+}
+
+.form-group input::placeholder {
+  font-size: 13px;
+}
+
+.form-group select {
+  color: #999;
+  font-size: 13px;
+}
+
+.selectusertype {
+  color: black;
+}
+
+
+.form-group select:focus {
+  outline: none;
+  border-color: #1e40af;
+}
+
+.form-group select option {
+  padding: 10px;
+}
+
+#schoolId,
+#password,
+#confirmPassword {
+  width: 50%;
+}
+
+/* Full name fields in one row */
+.create-fullname,
+.create-identification,
+.create-password {
+  display: flex;
+  gap: 10px;
+}
+
+.create-fullname .form-group {
+  flex: 1;
+}
+
+/* Footer buttons */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.btn-submit {
+  background-color: #1e40af;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+  background-color: #3f6bd9;
+}
+
+.btn-cancel {
+  background-color: #f3f4f6;
+  color: #333;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.btn-cancel:hover {
+  background-color: #e0e0e0;
+}
+
+/* Responsive adjustments */
+
+
+
+.accounts-overview-infos,
+.clearace-status-info {
+  border-radius: 10px;
+  background-color: #d9d9d9;
+  padding: 20px;
+}
+
+.accounts-table {
+  width: 100%;
+  border-collapse: collapse;
+  padding: 50px;
+  font-family: "Inter", sans-serif;
+  overflow: hidden;
+}
+
+.accounts-table th {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 0 15px 10px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: -10px;
+}
+.dropdown {
+  cursor: pointer;
+  border-radius: 50px;
+  background-color: #111;
+  padding: 0;
+  margin: 0;
+}
+
+/* Rows */
+.accounts-table td {
+  padding: 0 10px;
+  font-size: 14px;
+  border-bottom: 1px solid black;
+}
+
+.accounts-table td:nth-child(6) {
+  justify-content: center;
+}
+/* Column widths */
+.col-name,
+.col-names {
+  width: 35%;
+}
+
+.col-role,
+.col-programs {
+  width: 15%;
+}
+
+.col-program,
+.col-year {
+  width: 15%;
+}
+
+.col-org, 
+.col-orgs {
+  width: 15%;
+}
+
+.col-status,
+.col-statuss {
+  width: 15%;
+}
+
+.col-action,
+.details {
+  text-align: center !important;
+  width: 5%;
+  text-indent: -20px;
+}
+
+.status.actives p{
+  font-weight: 500;
+  background-color: #e6c200;
+  width: 90px;
+  text-align: center;
+  border-radius: 20px;
+}
+
+/* Status colors */
+.status.active {
+  color: green;
+  font-weight: 600;
+}
+
+.status.inactive {
+  color: red;
+  font-weight: 600;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+}
+
+.action-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.action-btn:hover {
+  background: #f0f0f0;
+}
+
+.action-btn.edit:hover {
+  background: #dff0ff;
+}
+
+.action-btn.delete:hover {
+  background: #ffe5e5;
+}
+
+.action-btn mat-icon {
+  font-size: 20px;
+}
+
+
+
+
+@media (max-width: 600px) {
+  .-create-modal-content {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .create-fullname {
+    flex-direction: column;
+  }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

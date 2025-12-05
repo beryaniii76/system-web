@@ -1,0 +1,97 @@
+<main>
+  <header class="header-head">
+    <div class="head-left">
+      <div class="logo">
+        <img src="assets/images/lnu-logo.jpg" alt="Landing Logo" />
+      </div>
+      <div class="school">
+        <h3 class="school-name">Leyte Normal University</h3>
+        <h1 class="school-portal">Clearance Portal</h1>
+      </div>
+    </div>
+
+    <div class="head-right">
+      <nav class="navigations">
+        <ul>
+          <li><a class="nav-link" (click)="toggleStudentForm()">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="contents">
+    <div class="overlay">
+      <div class="welcome">
+
+        <div class="message">
+          <h4>Welcome, <span class="highlight">Normalista</span>!</h4>
+          <h6>Let’s settle our <span class="highlight">clearance</span> together!</h6>
+        </div>
+
+        <div class="button-choice">
+          <button class="log-choice" (click)="toggleStudentForm()">I'm a Student</button>
+          <button class="log-choice" (click)="toggleOrgForm()">I'm an ORG officer</button>
+        </div>
+
+        <!-- Student Login -->
+        <div class="login-form" *ngIf="showStudentForm" id="student-form">
+          <h4 class="form-title">Student Login</h4>
+
+          <form (ngSubmit)="loginStudent()">
+            <div class="inputs">
+              <label>Student No.</label>
+              <input type="number" [(ngModel)]="studentId" name="school_id" required />
+            </div>
+
+            <div class="inputs">
+              <label>Password</label>
+              <input type="password" [(ngModel)]="studentPassword" name="password" required />
+            </div>
+
+            <button type="submit">Login</button>
+
+            <p class="user-choice-butt">
+              ORG officer? <span class="choice-butt">login</span>
+            </p>
+          </form>
+        </div>
+
+        <!-- Organization Login -->
+        <div class="login-form" *ngIf="showOrgForm" id="org-form">
+          <h4 class="form-title">Organization Login</h4>
+
+          <form (ngSubmit)="loginOrg()">
+            <div class="inputs">
+              <label for="role">Organization</label>
+              <select [(ngModel)]="orgName" name="orgName" class="select-org" required (change)="updateOrgRole()">
+                <option value="" disabled selected>Select User Type</option>
+                <option value="lnu_admin">LNU ADMIN</option>
+                <option value="lnu_emoloyee">EMPLOYEE</option>
+                <option value="school_org">SCHOOL ORGANIZATION</option>
+                <option value="student_org">STUDENT ORGANIZATION</option>
+              </select>
+            </div>
+
+            <div class="inputs">
+              <label>Student No.</label>
+              <input type="number" [(ngModel)]="orgId" name="school_id" required />
+            </div>
+
+            <div class="inputs">
+              <label>Password</label>
+              <input type="password" [(ngModel)]="orgPassword" name="password" required />
+            </div>
+
+            <button type="submit">Login</button>
+
+            <p class="user-choice-butt">
+              Not an ORG officer?
+              <span class="choice-butt" (click)="toggleStudentFormButton()">login</span>
+            </p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>

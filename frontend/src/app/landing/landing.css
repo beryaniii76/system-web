@@ -1,0 +1,185 @@
+
+
+.contents {
+  position: relative;
+  width: 100%;
+  height: 622px;
+  background-image: url('/assets/images/ellenyu.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.contents .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(47, 27, 162, 0.5);
+  pointer-events: none; 
+  z-index: 1;
+}
+.contents .overlay .welcome {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); 
+  z-index: 2;
+  text-align: center; 
+}
+
+.contents .overlay .welcome .message {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contents .overlay .message h4 {
+  font-size: 30px;
+}
+
+.contents .overlay .message h6 {
+  font-size: 20px;
+}
+
+.contents .overlay .message h4,
+.contents .overlay .message h6 {
+  color: #ffffff;
+  margin: 0;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.contents .overlay .message h4 .highlight,
+.contents .overlay .message h6 .highlight {
+  color: #FFD700;
+}
+
+.button-choice {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+  pointer-events: visible;
+}
+
+.log-choice {
+  padding: 15px 25px;
+  width: 200px;
+  font-size: 15px;
+  background-color: #ffffff;
+  color: #2f1ba2;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.log-choice:hover {
+  background-color: #e6c200;
+}
+
+.login-form {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); 
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 10px; 
+  width: 400px;
+  height: auto;
+  z-index: 2;
+}
+ 
+.form-title {
+  margin-top: 15px;
+  font-size: 25px; 
+}
+
+.login-form .inputs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  margin-top: -10px; 
+}
+
+.login-form input {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  width: 250px;
+  border-radius: 5px;
+  margin: 0;
+  border: 1px solid #ccc;
+  pointer-events: all;
+}
+
+.inputs label {
+  align-self: flex-start;
+  width: 100px;
+  font-size: 18px;
+  font-weight: 400;
+  color: #1a1a1a;
+  text-align: justify; 
+  margin: 0 0 0 65px; 
+}
+
+.select-org {
+  width: 70%;
+  padding: 8px 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  background: #fff;
+  transition: 0.2s ease-in-out;
+  pointer-events: all;
+}
+
+.select-org:focus {
+  border-color: #2d6cdf;
+  box-shadow: 0 0 4px rgba(45, 108, 223, 0.4);
+}
+
+/* Style optgroup */
+select optgroup {
+  font-weight: bold;
+  color: #1a1a1a;
+  padding: 4px 0;
+  background: #f4f4f4;
+}
+
+/* Options style */
+select option {
+  padding: 6px;
+}
+
+.login-form button {
+  padding: 8px 20px;
+  background-color: #2f1ba2;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.login-form button:hover {
+  background-color: #110870;
+}
+
+.user-choice-butt{
+  color: black;
+  pointer-events: all;
+}
+
+.user-choice-butt .choice-butt {
+  background-color: transparent;
+  cursor: pointer;
+  color: #1e1390;
+}
